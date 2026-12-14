@@ -6,13 +6,14 @@ model Model
 		legacyRedirects
 		returnErrorValuesAsNull
 
-annotation __PBI_TimeIntelligenceEnabled = 1
+annotation __PBI_TimeIntelligenceEnabled = 0
 
 annotation PBI_ProTooling = ["DevMode","MCP-PBIModeling"]
 
 ref table Comex
 ref table Produto
 ref table País
+ref table Calendário
 
 ref cultureInfo pt-BR
 

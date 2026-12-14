@@ -1,0 +1,45 @@
+table Calendário
+	lineageTag: 38bdf60f-710d-4d32-8345-6dc28aaec2e0
+	dataCategory: Time
+
+	column Data
+		isUnique
+		formatString: dd/mm/yyyy
+		isNameInferred
+		sourceColumn: [Data]
+
+	column ANO = YEAR ( 'Calendário'[Data] )
+		dataType: int64
+		lineageTag: 3783f6b9-5c38-4268-a139-b26f6339efac
+		summarizeBy: none
+
+	column MES_NUM = MONTH ( 'Calendário'[Data] )
+		dataType: int64
+		lineageTag: 3c27c25b-8a2b-4b75-9e1a-9ad1ee98c91e
+		summarizeBy: none
+
+	column MES = FORMAT ( 'Calendário'[Data], "mmm", "pt-BR" )  // jan, fev, mar...
+		dataType: string
+		lineageTag: c3c03668-8f5c-476e-9fa0-4f19d03c1bc4
+		sortByColumn: MES_NUM
+
+	column ANO_MES = FORMAT ( 'Calendário'[Data], "mmm/yy", "pt-BR" )  // jan/24, fev/24...
+		dataType: string
+		lineageTag: de9f53de-7db8-4d58-a15f-089362b133ef
+		sortByColumn: ANO_MES_NUM
+
+	column ANO_MES_NUM = 'Calendário'[ANO] * 100 + 'Calendário'[MES_NUM]  // só para ordenar o ANO_MES (202401, 202402...)
+		dataType: int64
+		isHidden
+		lineageTag: c24d7de2-eb1f-4447-8fd0-e0b7d12dcb6b
+		summarizeBy: none
+
+	partition Calendário = calculated
+		mode: import
+		source =
+				// Um dia por linha, de 1º de janeiro do 1º ano da fato Comex até 31 de dezembro do último ano
+				VAR inicio = DATE ( YEAR ( MIN ( Comex[DATA] ) ), 1, 1 )
+				VAR fim = DATE ( YEAR ( MAX ( Comex[DATA] ) ), 12, 31 )
+				RETURN
+				    SELECTCOLUMNS ( CALENDAR ( inicio, fim ), "Data", [Date] )
+

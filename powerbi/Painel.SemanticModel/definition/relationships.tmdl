@@ -6,3 +6,7 @@ relationship Comex_PAIS_País_PAIS
 	fromColumn: Comex.PAIS
 	toColumn: País.PAIS
 
+relationship Comex_DATA_Calendário_Data
+	fromColumn: Comex.DATA
+	toColumn: Calendário.Data
+
