@@ -1,0 +1,22 @@
+expression fnComexStat =
+		// fnComexStat: uma chamada da API do Comex Stat para um fluxo ("export"/"import") e um ano
+		(fluxo as text, ano as number) as table =>
+		let
+		    Corpo = Json.FromValue([
+		        flow = fluxo,
+		        monthDetail = true,
+		        period = [from = Text.From(ano) & "-01", to = Text.From(ano) & "-12"],
+		        filters = {[filter = "section", values = {"I", "II", "III", "IV"}]},  // só em romano
+		        details = {"heading", "country"},                                      // produto (SH4) e país
+		        metrics = {"metricFOB", "metricKG"}
+		    ]),
+		    Resposta = Json.Document(Web.Contents(
+		        "https://api-comexstat.mdic.gov.br",
+		        [RelativePath = "general", Query = [language = "pt"],
+		         Headers = [#"Content-Type" = "application/json"],
+		         Content = Corpo, Timeout = #duration(0, 0, 10, 0)])),
+		    Tabela = Table.FromRecords(Resposta[data][list])
+		in
+		    Tabela
+	lineageTag: 4da795b0-d63c-47fe-a1ee-312e8f3c2147
+
