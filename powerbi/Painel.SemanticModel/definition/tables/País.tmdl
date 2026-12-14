@@ -1,0 +1,40 @@
+table País
+	lineageTag: c74365ec-253d-4895-9993-7b70d0ed7932
+
+	column PAIS
+		isNameInferred
+		sourceColumn: Comex[PAIS]
+
+	column PARCEIRO =
+			// Os 27 países da União Europeia contam como um parceiro só
+			IF (
+			    'País'[PAIS]
+			        IN {
+			            "Alemanha", "Áustria", "Bélgica", "Bulgária", "Chipre", "Croácia", "Dinamarca",
+			            "Eslováquia", "Eslovênia", "Espanha", "Estônia", "Finlândia", "França", "Grécia",
+			            "Hungria", "Irlanda", "Itália", "Letônia", "Lituânia", "Luxemburgo", "Malta",
+			            "Países Baixos (Holanda)", "Polônia", "Portugal", "Romênia", "Suécia", "Tcheca, República"
+			        },
+			    "União Europeia",
+			    'País'[PAIS]
+			)
+		dataType: string
+		lineageTag: 64d2e731-e8a3-4fef-82b4-867c8574c440
+
+	column BLOCO =
+			// Mercosul = membros plenos ativos (Venezuela está suspensa; Bolívia ainda em adesão)
+			SWITCH (
+			    TRUE (),
+			    'País'[PARCEIRO] = "União Europeia", "União Europeia",
+			    'País'[PAIS] IN { "Argentina", "Paraguai", "Uruguai" }, "Mercosul",
+			    "Demais países"
+			)
+		dataType: string
+		lineageTag: 526763b5-a7ff-4f4c-8a88-a4d4e294b882
+
+	partition País = calculated
+		mode: import
+		source =
+				// Uma linha por país que aparece na fato Comex
+				DISTINCT ( Comex[PAIS] )
+

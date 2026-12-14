@@ -12,6 +12,7 @@ annotation PBI_ProTooling = ["DevMode","MCP-PBIModeling"]
 
 ref table Comex
 ref table Produto
+ref table País
 
 ref cultureInfo pt-BR
 
