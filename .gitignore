@@ -1,0 +1,10 @@
+.venv/
+data/
+__pycache__/
+.ipynb_checkpoints/
+PLANO.md
+
+# Power BI (PBIP): cache and local settings
+.pbi/cache.abf
+.pbi/localSettings.json
+*.pbix.bak
