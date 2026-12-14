@@ -10,7 +10,7 @@ annotation __PBI_TimeIntelligenceEnabled = 1
 
 annotation PBI_ProTooling = ["DevMode","MCP-PBIModeling"]
 
-ref table 'Teste API'
+ref table Comex
 
 ref cultureInfo pt-BR
 

@@ -1,0 +1,80 @@
+table Comex
+	lineageTag: 14e174a7-e14a-4dd4-8ebe-c3eb1d0c892c
+
+	column FLUXO
+		dataType: string
+		lineageTag: d6051393-dee3-4eef-97d6-46f1d53f46a6
+		sourceColumn: FLUXO
+
+	column ANO
+		dataType: int64
+		lineageTag: a86e709f-afaf-4ea4-b7a5-486173c5af50
+		summarizeBy: none
+		sourceColumn: ANO
+
+	column MES_NUM
+		dataType: int64
+		lineageTag: 7ff24236-a975-4317-aa29-e6c1cd7b7f74
+		summarizeBy: none
+		sourceColumn: MES_NUM
+
+	column DATA
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: ed5a670b-5ca7-4a59-8020-8ed3551188b9
+		sourceColumn: DATA
+
+	column SH4
+		dataType: string
+		lineageTag: 97618748-f67f-40b2-8eb7-90b8bd272a94
+		sourceColumn: SH4
+
+	column DESC_SH4
+		dataType: string
+		lineageTag: bf4a04fc-39ad-4237-9671-ebeeb91da259
+		sourceColumn: DESC_SH4
+
+	column PAIS
+		dataType: string
+		lineageTag: b689ad13-5215-4dab-b4ef-5c5047f33394
+		sourceColumn: PAIS
+
+	column FOB_USD
+		dataType: double
+		lineageTag: cfa53d63-21ea-41a9-8e41-c679dafa64d1
+		summarizeBy: sum
+		sourceColumn: FOB_USD
+
+	column KG
+		dataType: double
+		lineageTag: 061e210d-1253-4e59-aa98-305b747883ec
+		summarizeBy: sum
+		sourceColumn: KG
+
+	partition Comex = m
+		mode: import
+		source =
+				let
+				    // Exportação e importação do agro (Seções I-IV), de 2024 até o ano atual
+				    AnoIni = 2024,
+				    AnoFim = Date.Year(DateTime.LocalNow()),
+				    Fluxos = {[api = "export", nome = "Exportação"], [api = "import", nome = "Importação"]},
+				    Chamadas = List.Combine(List.Transform(Fluxos, (f) =>
+				        List.Transform({AnoIni..AnoFim}, (ano) =>
+				            Table.AddColumn(fnComexStat(f[api], ano), "FLUXO", each f[nome], type text)))),
+				    Tudo = Table.Combine(Chamadas),
+				    // A API devolve tudo como texto; "en-US" para não ler ponto como milhar
+				    Tipos = Table.TransformColumnTypes(Tudo, {
+				        {"year", Int64.Type}, {"monthNumber", Int64.Type}, {"headingCode", type text},
+				        {"heading", type text}, {"country", type text},
+				        {"metricFOB", type number}, {"metricKG", type number}}, "en-US"),
+				    // Linhas de "Brasil" e linhas zeradas não são comércio com outro país
+				    SemBrasil = Table.SelectRows(Tipos, each [country] <> "Brasil" and ([metricFOB] <> 0 or [metricKG] <> 0)),
+				    Nomes = Table.RenameColumns(SemBrasil, {
+				        {"year", "ANO"}, {"monthNumber", "MES_NUM"}, {"headingCode", "SH4"},
+				        {"heading", "DESC_SH4"}, {"country", "PAIS"},
+				        {"metricFOB", "FOB_USD"}, {"metricKG", "KG"}}),
+				    Data = Table.AddColumn(Nomes, "DATA", each #date([ANO], [MES_NUM], 1), type date)
+				in
+				    Data
+
