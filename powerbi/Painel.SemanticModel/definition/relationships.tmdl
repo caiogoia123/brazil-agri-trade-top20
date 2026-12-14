@@ -1,0 +1,4 @@
+relationship Comex_SH4_Produto_SH4
+	fromColumn: Comex.SH4
+	toColumn: Produto.SH4
+
