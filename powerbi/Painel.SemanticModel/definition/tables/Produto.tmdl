@@ -1,92 +1,103 @@
 table Produto
-	lineageTag: 05a6e652-ab84-4c9c-89cd-281cb9f7e01d
+	lineageTag: e9956100-8b69-4f1d-8b56-2f2b23a27f71
 
 	column SH4
-		dataType: string
-		lineageTag: 4eb7a715-6c95-44d1-be78-409f96722183
-		sourceColumn: SH4
-
-	column PRODUTO_CURTO
-		dataType: string
-		lineageTag: 21ccebeb-726f-49ee-86dc-c03dc00e6afe
-		sourceColumn: PRODUTO_CURTO
+		isNameInferred
+		sourceColumn: [SH4]
 
 	column DESC_SH4
-		dataType: string
-		lineageTag: 47030be1-4d9b-44af-8192-841b61e084a9
-		sourceColumn: DESC_SH4
+		isNameInferred
+		sourceColumn: [DESC_SH4]
 
-	column SH2
+	column PRODUTO_CURTO =
+			VAR d = Produto[DESC_SH4]
+			// Para os demais: descrição até o 1º ";", "," ou "(", no máximo 30 letras, com o código no fim (deixa o nome único)
+			VAR fim = MIN ( MIN ( FIND ( ";", d & ";" ), FIND ( ",", d & "," ) ), FIND ( "(", d & "(" ) )
+			VAR automatico = TRIM ( LEFT ( LEFT ( d, fim - 1 ), 30 ) ) & " (" & Produto[SH4] & ")"
+			RETURN
+			    SWITCH (
+			        Produto[SH4],
+			        // Nome fixo para os produtos que aparecem nos Top 25 de 2024-2026
+			        "0102", "Bovinos vivos",
+			        "0201", "Carne bovina fresca",
+			        "0202", "Carne bovina congelada",
+			        "0203", "Carne suína",
+			        "0206", "Miudezas bovinas e suínas",
+			        "0207", "Carne de frango",
+			        "0210", "Carnes salgadas e defumadas",
+			        "0302", "Peixes frescos (salmão)",
+			        "0304", "Filés de peixe",
+			        "0305", "Peixes secos (bacalhau)",
+			        "0402", "Leite em pó",
+			        "0406", "Queijos",
+			        "0504", "Tripas e envoltórios",
+			        "0703", "Alho e cebola",
+			        "0802", "Castanhas e nozes",
+			        "0804", "Mangas, abacates e abacaxis",
+			        "0808", "Maçãs e peras",
+			        "0901", "Café",
+			        "0904", "Pimenta",
+			        "1001", "Trigo",
+			        "1003", "Cevada",
+			        "1005", "Milho",
+			        "1006", "Arroz",
+			        "1007", "Sorgo",
+			        "1107", "Malte",
+			        "1201", "Soja em grão",
+			        "1202", "Amendoim",
+			        "1207", "Outras oleaginosas",
+			        "1502", "Sebo bovino",
+			        "1507", "Óleo de soja",
+			        "1509", "Azeite de oliva",
+			        "1511", "Óleo de palma",
+			        "1513", "Óleo de coco e palmiste",
+			        "1517", "Margarina e misturas",
+			        "1602", "Conservas de carne",
+			        "1701", "Açúcar",
+			        "1801", "Cacau em amêndoa",
+			        "1803", "Pasta de cacau",
+			        "1806", "Chocolate",
+			        "2004", "Hortícolas congelados (batata)",
+			        "2009", "Sucos de fruta (laranja)",
+			        "2101", "Café solúvel e extratos",
+			        "2106", "Preparações alimentícias",
+			        "2202", "Bebidas não alcoólicas",
+			        "2204", "Vinhos",
+			        "2207", "Etanol",
+			        "2208", "Destilados (uísque, vodca)",
+			        "2304", "Farelo de soja",
+			        "2309", "Ração animal",
+			        "2401", "Fumo em folha",
+			        automatico
+			    )
 		dataType: string
-		lineageTag: aa6189f8-0c40-461b-bcde-e257d62e355c
-		sourceColumn: SH2
+		lineageTag: 162b6725-f72e-41de-9b49-0f1eb0df956c
 
-	column CAPITULO
+	column SH2 = LEFT ( Produto[SH4], 2 )  // capítulo do Sistema Harmonizado
 		dataType: string
-		lineageTag: e6d30af1-19ed-42bc-8224-689993e6be83
-		sourceColumn: CAPITULO
+		lineageTag: c9219c43-61ec-48af-b094-e7d560bc34d0
 
-	column SECAO
+	column SECAO =
+			// Agro = Seções I a IV do Sistema Harmonizado (capítulos 01 a 24)
+			SWITCH (
+			    TRUE (),
+			    Produto[SH2] <= "05", "I - Animais e produtos animais",
+			    Produto[SH2] <= "14", "II - Produtos vegetais",
+			    Produto[SH2] = "15", "III - Gorduras e óleos",
+			    "IV - Alimentos, bebidas e fumo"
+			)
 		dataType: string
-		lineageTag: d9d5b92c-183a-4781-8ec1-fbb18cb260f3
-		sourceColumn: SECAO
+		lineageTag: e5ebc73b-cf15-40cd-bd06-2fef02792a54
 
-	partition Produto = m
+	partition Produto = calculated
 		mode: import
 		source =
-				let
-				    // Produtos do Sistema Harmonizado (SH4), da propria API do Comex Stat (mesma fonte e credencial da fato)
-				    Resposta = Json.Document(Web.Contents("https://api-comexstat.mdic.gov.br",
-				        [RelativePath = "tables/hs", Query = [language = "pt"], Timeout = #duration(0, 0, 5, 0)])),
-				    SH6 = Table.FromRecords(Resposta[data][list]),
-				    SH4 = Table.Distinct(Table.SelectColumns(SH6, {"headingCode", "heading", "chapterCode", "chapter"}), {"headingCode"}),
-				    // Agro = Secoes I a IV = capitulos 01 a 24
-				    Agro = Table.SelectRows(SH4, each Number.From([chapterCode]) <= 24),
-				    // Alguns nomes vem com espaco nao separavel (U+00A0)
-				    Limpo = Table.TransformColumns(Agro, {
-				        {"heading", each Text.Trim(Text.Replace(_, "#(00A0)", " ")), type text},
-				        {"chapter", each Text.Trim(Text.Replace(_, "#(00A0)", " ")), type text}}),
-				    Nomes = Table.RenameColumns(Limpo, {
-				        {"headingCode", "SH4"}, {"heading", "DESC_SH4"}, {"chapterCode", "SH2"}, {"chapter", "CAPITULO"}}),
-				    Secao = Table.AddColumn(Nomes, "SECAO", each
-				        let c = Number.From([SH2]) in
-				            if c <= 5 then "I - Animais e produtos animais"
-				            else if c <= 14 then "II - Produtos vegetais"
-				            else if c = 15 then "III - Gorduras e óleos"
-				            else "IV - Alimentos, bebidas e fumo", type text),
-				    // Nome curto fixo para os produtos que aparecem nos Top 25 de 2024-2026 (exportacao e importacao)
-				    Fixos = #table(type table [SH4 = text, NOME = text], {
-				        {"0102", "Bovinos vivos"}, {"0201", "Carne bovina fresca"}, {"0202", "Carne bovina congelada"},
-				        {"0203", "Carne suína"}, {"0206", "Miudezas bovinas e suínas"}, {"0207", "Carne de frango"},
-				        {"0210", "Carnes salgadas e defumadas"}, {"0302", "Peixes frescos (salmão)"}, {"0304", "Filés de peixe"},
-				        {"0305", "Peixes secos (bacalhau)"}, {"0402", "Leite em pó"}, {"0406", "Queijos"},
-				        {"0504", "Tripas e envoltórios"}, {"0703", "Alho e cebola"}, {"0802", "Castanhas e nozes"},
-				        {"0804", "Mangas, abacates e abacaxis"}, {"0808", "Maçãs e peras"}, {"0901", "Café"},
-				        {"0904", "Pimenta"}, {"1001", "Trigo"}, {"1003", "Cevada"}, {"1005", "Milho"}, {"1006", "Arroz"},
-				        {"1007", "Sorgo"}, {"1107", "Malte"}, {"1201", "Soja em grão"}, {"1202", "Amendoim"},
-				        {"1207", "Outras oleaginosas"}, {"1502", "Sebo bovino"}, {"1507", "Óleo de soja"},
-				        {"1509", "Azeite de oliva"}, {"1511", "Óleo de palma"}, {"1513", "Óleo de coco e palmiste"},
-				        {"1517", "Margarina e misturas"}, {"1602", "Conservas de carne"}, {"1701", "Açúcar"},
-				        {"1801", "Cacau em amêndoa"}, {"1803", "Pasta de cacau"}, {"1806", "Chocolate"},
-				        {"2004", "Hortícolas congelados (batata)"}, {"2009", "Sucos de fruta (laranja)"},
-				        {"2101", "Café solúvel e extratos"}, {"2106", "Preparações alimentícias"},
-				        {"2202", "Bebidas não alcoólicas"}, {"2204", "Vinhos"}, {"2207", "Etanol"},
-				        {"2208", "Destilados (uísque, vodca)"}, {"2304", "Farelo de soja"}, {"2309", "Ração animal"},
-				        {"2401", "Fumo em folha"}}),
-				    ComFixo = Table.NestedJoin(Secao, {"SH4"}, Fixos, {"SH4"}, "F", JoinKind.LeftOuter),
-				    Expandido = Table.ExpandTableColumn(ComFixo, "F", {"NOME"}),
-				    // Os demais: descricao ate o 1o ";", "," ou " (", cortada numa palavra ate 26 caracteres,
-				    // com o codigo no fim (garante nome unico)
-				    Curto = Table.AddColumn(Expandido, "PRODUTO_CURTO", each
-				        if [NOME] <> null then [NOME]
-				        else
-				            let
-				                base = Text.Trim(Text.BeforeDelimiter(Text.BeforeDelimiter(Text.BeforeDelimiter([DESC_SH4], ";"), ","), " (")),
-				                corte = if Text.Length(base) <= 26 then base
-				                        else Text.BeforeDelimiter(Text.Start(base, 27), " ", {0, RelativePosition.FromEnd})
-				            in
-				                corte & " (" & [SH4] & ")", type text),
-				    Final = Table.SelectColumns(Curto, {"SH4", "PRODUTO_CURTO", "DESC_SH4", "SH2", "CAPITULO", "SECAO"})
-				in
-				    Final
+				// Uma linha por produto (SH4) que aparece na fato Comex
+				DISTINCT (
+				    SELECTCOLUMNS (
+				        Comex,
+				        "SH4", Comex[SH4],
+				        "DESC_SH4", SUBSTITUTE ( Comex[DESC_SH4], UNICHAR ( 160 ), " " )  // tira o espaço invisível
+				    )
+				)
 
