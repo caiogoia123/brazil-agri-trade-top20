@@ -1,6 +1,78 @@
 table Comex
 	lineageTag: 14e174a7-e14a-4dd4-8ebe-c3eb1d0c892c
 
+	/// Valor FOB em dólares. Use sempre com um fluxo escolhido (Exportação ou Importação).
+	measure 'FOB (US$)' = SUM ( Comex[FOB_USD] )
+		formatString: #,0
+		displayFolder: Valores
+		lineageTag: 3bf2275a-55c2-4d9c-a066-281e05079796
+
+	/// Peso líquido em toneladas.
+	measure Toneladas = SUM ( Comex[KG] ) / 1000
+		formatString: #,0
+		displayFolder: Valores
+		lineageTag: 4cdfb2c0-4bcb-4776-bef9-7f421a87b7a2
+
+	/// Preço médio em dólares por tonelada.
+	measure US$/t =
+			// Preço médio: separa o que mudou por preço do que mudou por volume
+			DIVIDE ( [FOB (US$)], [Toneladas] )
+		formatString: #,0
+		displayFolder: Valores
+		lineageTag: 7b580500-84d3-4a1f-bc40-d42b3fe50a96
+
+	measure 'FOB ano anterior' =
+			// Mesmo período do ano anterior, só até o último mês publicado
+			// (com 2026 escolhido: jan-nov/2026 × jan-nov/2025, e não o ano de 2025 inteiro)
+			VAR ultimo_dia = EOMONTH ( CALCULATE ( MAX ( Comex[DATA] ), REMOVEFILTERS () ), 0 )
+			RETURN
+			    CALCULATE (
+			        [FOB (US$)],
+			        SAMEPERIODLASTYEAR ( FILTER ( VALUES ( 'Calendário'[Data] ), 'Calendário'[Data] <= ultimo_dia ) )
+			    )
+		formatString: #,0
+		displayFolder: Comparação
+		lineageTag: 9086f3f2-529e-49b2-b93a-a0fd30b4b68d
+
+	measure 'Var % FOB' = DIVIDE ( [FOB (US$)] - [FOB ano anterior], [FOB ano anterior] )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Comparação
+		lineageTag: 6c8348a6-729c-4907-8ff7-d3aa5cc141bc
+
+	measure 'Toneladas ano anterior' =
+			// Mesma regra do FOB ano anterior
+			VAR ultimo_dia = EOMONTH ( CALCULATE ( MAX ( Comex[DATA] ), REMOVEFILTERS () ), 0 )
+			RETURN
+			    CALCULATE (
+			        [Toneladas],
+			        SAMEPERIODLASTYEAR ( FILTER ( VALUES ( 'Calendário'[Data] ), 'Calendário'[Data] <= ultimo_dia ) )
+			    )
+		formatString: #,0
+		displayFolder: Comparação
+		lineageTag: dec3754d-2903-4f38-a2fe-b36520cf1267
+
+	measure 'Var % Toneladas' = DIVIDE ( [Toneladas] - [Toneladas ano anterior], [Toneladas ano anterior] )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Comparação
+		lineageTag: 20ac79d8-4424-4a78-be7e-5b9c6e2b99e3
+
+	measure 'FOB Exportação' = CALCULATE ( [FOB (US$)], Comex[FLUXO] = "Exportação" )
+		formatString: #,0
+		displayFolder: Balança
+		lineageTag: d511a49b-2027-4c8b-9cb3-2c7d6c175932
+
+	measure 'FOB Importação' = CALCULATE ( [FOB (US$)], Comex[FLUXO] = "Importação" )
+		formatString: #,0
+		displayFolder: Balança
+		lineageTag: df59def4-9d09-49cd-8cfe-492cff836af4
+
+	measure 'Saldo (US$)' =
+			// Positivo = o Brasil vende mais do que compra (produto ou país)
+			[FOB Exportação] - [FOB Importação]
+		formatString: #,0
+		displayFolder: Balança
+		lineageTag: d356be92-157a-4ae8-8d8d-df04143862fd
+
 	column FLUXO
 		dataType: string
 		lineageTag: d6051393-dee3-4eef-97d6-46f1d53f46a6
@@ -8,45 +80,53 @@ table Comex
 
 	column ANO
 		dataType: int64
+		isHidden
 		lineageTag: a86e709f-afaf-4ea4-b7a5-486173c5af50
 		summarizeBy: none
 		sourceColumn: ANO
 
 	column MES_NUM
 		dataType: int64
+		isHidden
 		lineageTag: 7ff24236-a975-4317-aa29-e6c1cd7b7f74
 		summarizeBy: none
 		sourceColumn: MES_NUM
 
 	column DATA
 		dataType: dateTime
+		isHidden
 		formatString: dd/mm/yyyy
 		lineageTag: ed5a670b-5ca7-4a59-8020-8ed3551188b9
 		sourceColumn: DATA
 
 	column SH4
 		dataType: string
+		isHidden
 		lineageTag: 97618748-f67f-40b2-8eb7-90b8bd272a94
 		sourceColumn: SH4
 
 	column DESC_SH4
 		dataType: string
+		isHidden
 		lineageTag: bf4a04fc-39ad-4237-9671-ebeeb91da259
 		sourceColumn: DESC_SH4
 
 	column PAIS
 		dataType: string
+		isHidden
 		lineageTag: b689ad13-5215-4dab-b4ef-5c5047f33394
 		sourceColumn: PAIS
 
 	column FOB_USD
 		dataType: double
+		isHidden
 		lineageTag: cfa53d63-21ea-41a9-8e41-c679dafa64d1
 		summarizeBy: sum
 		sourceColumn: FOB_USD
 
 	column KG
 		dataType: double
+		isHidden
 		lineageTag: 061e210d-1253-4e59-aa98-305b747883ec
 		summarizeBy: sum
 		sourceColumn: KG

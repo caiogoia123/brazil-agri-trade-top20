@@ -2,10 +2,12 @@ table Produto
 	lineageTag: e9956100-8b69-4f1d-8b56-2f2b23a27f71
 
 	column SH4
+		lineageTag: d9d55da4-6223-4ba1-84ed-024b7d799f7d
 		isNameInferred
 		sourceColumn: [SH4]
 
 	column DESC_SH4
+		lineageTag: 8027cb8d-a8ba-4131-bc3f-2f477fff2e4c
 		isNameInferred
 		sourceColumn: [DESC_SH4]
 

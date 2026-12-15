@@ -5,6 +5,7 @@ table Calendário
 	column Data
 		isUnique
 		formatString: dd/mm/yyyy
+		lineageTag: d137c63f-f980-4375-b81f-98b9ed678b65
 		isNameInferred
 		sourceColumn: [Data]
 

@@ -2,6 +2,7 @@ table País
 	lineageTag: c74365ec-253d-4895-9993-7b70d0ed7932
 
 	column PAIS
+		lineageTag: 9db41fb1-3399-4ece-9f75-c9b27afa4e96
 		isNameInferred
 		sourceColumn: Comex[PAIS]
 
