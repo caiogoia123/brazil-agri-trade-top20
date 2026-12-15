@@ -161,6 +161,66 @@ table Comex
 		displayFolder: Mini-colunas
 		lineageTag: ea0a401b-494b-4515-a14c-b7e949285f2e
 
+	/// Variação das toneladas para o card: "+3,4% vs 2025", ou "novo" quando a base do ano anterior é menor que 1.000 t.
+	measure 'Var Toneladas (texto)' =
+			VAR ultimo = CALCULATE ( MAX ( Comex[DATA] ), REMOVEFILTERS () )
+			VAR primeiro_ano = YEAR ( CALCULATE ( MIN ( Comex[DATA] ), REMOVEFILTERS () ) )
+			VAR ano = SELECTEDVALUE ( 'Calendário'[ANO], YEAR ( ultimo ) )
+			VAR base = [Toneladas ano anterior]
+			VAR v = [Var % Toneladas]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( [Toneladas] ) || ano <= primeiro_ano, BLANK (),  // 1º ano da base: sem ano anterior para comparar
+			        base < 1000, "novo",
+			        FORMAT ( v, "+0.0%;-0.0%;0.0%", "pt-BR" ) & " vs " & ( ano - 1 )
+			    )
+		displayFolder: Textos
+		lineageTag: 3ab932be-a856-4905-bc23-68033c27fdf1
+
+	/// Variação do FOB para o card: "+6,0% vs 2025", ou "novo" quando a base do ano anterior é menor que US$ 1 mi.
+	measure 'Var FOB (texto)' =
+			VAR ultimo = CALCULATE ( MAX ( Comex[DATA] ), REMOVEFILTERS () )
+			VAR primeiro_ano = YEAR ( CALCULATE ( MIN ( Comex[DATA] ), REMOVEFILTERS () ) )
+			VAR ano = SELECTEDVALUE ( 'Calendário'[ANO], YEAR ( ultimo ) )
+			VAR base = [FOB ano anterior]
+			VAR v = [Var % FOB]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( [FOB (US$)] ) || ano <= primeiro_ano, BLANK (),  // 1º ano da base: sem ano anterior para comparar
+			        base < 1000000, "novo",
+			        FORMAT ( v, "+0.0%;-0.0%;0.0%", "pt-BR" ) & " vs " & ( ano - 1 )
+			    )
+		displayFolder: Textos
+		lineageTag: cab511a3-f695-48b2-96bc-33da9286b250
+
+	/// Quantos produtos têm toneladas no fluxo e período escolhidos, para o card do Peso do Top 20: "dos 197 produtos".
+	measure 'Produtos no filtro (texto)' =
+			VAR n = COUNTROWS ( FILTER ( VALUES ( Produto[PRODUTO_CURTO] ), [Toneladas] > 0 ) )
+			RETURN
+			    IF ( n > 0, "dos " & FORMAT ( n, "#,0", "pt-BR" ) & " produtos" )
+		displayFolder: Textos
+		lineageTag: 1601447c-29a7-4749-8209-394bbda1b20b
+
+	/// Cor do texto da variação no card: verde se subiu, vermelho se caiu, cinza para "novo" ou vazio.
+	measure 'Cor var toneladas' =
+			VAR v = [Var % Toneladas]
+			VAR base = [Toneladas ano anterior]
+			RETURN
+			    SWITCH ( TRUE (), ISBLANK ( v ) || base < 1000, "#59636E", v >= 0, "#1E7B4A", "#B42318" )
+		displayFolder: Textos
+		lineageTag: 0ff83aad-6841-4795-ba00-9c0a183427ac
+
+	/// Cor do texto da variação do FOB no card: verde se subiu, vermelho se caiu, cinza para "novo" ou vazio.
+	measure 'Cor var FOB' =
+			VAR v = [Var % FOB]
+			VAR base = [FOB ano anterior]
+			RETURN
+			    SWITCH ( TRUE (), ISBLANK ( v ) || base < 1000000, "#59636E", v >= 0, "#1E7B4A", "#B42318" )
+		displayFolder: Textos
+		lineageTag: 8197ad1a-612a-4ecb-9c20-292f217eebd4
+
 	column FLUXO
 		dataType: string
 		lineageTag: d6051393-dee3-4eef-97d6-46f1d53f46a6
