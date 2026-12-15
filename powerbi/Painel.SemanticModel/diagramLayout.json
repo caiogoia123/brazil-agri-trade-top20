@@ -59,6 +59,19 @@
             "width": 234
           },
           "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 824.99999237060547,
+            "y": 172
+          },
+          "nodeIndex": "Anos",
+          "nodeLineageTag": "cde95ced-bf65-4428-a987-c40af655dff6",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
         }
       ],
       "name": "Todas as tabelas",

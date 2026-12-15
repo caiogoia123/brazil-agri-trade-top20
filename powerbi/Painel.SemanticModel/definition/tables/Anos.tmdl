@@ -1,0 +1,14 @@
+/// Lista de anos só para o eixo das mini-colunas dos KPIs. Sem relação com as outras tabelas, para o filtro de ano não esconder as outras colunas.
+table Anos
+	lineageTag: cde95ced-bf65-4428-a987-c40af655dff6
+
+	column ANO
+		isNameInferred
+		sourceColumn: [ANO]
+
+	partition Anos = calculated
+		mode: import
+		source =
+				// Um ano por linha, sem relação com o Calendário
+				DISTINCT ( SELECTCOLUMNS ( 'Calendário', "ANO", 'Calendário'[ANO] ) )
+
