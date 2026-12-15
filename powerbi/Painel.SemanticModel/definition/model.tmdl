@@ -10,6 +10,8 @@ annotation __PBI_TimeIntelligenceEnabled = 0
 
 annotation PBI_ProTooling = ["DevMode","MCP-PBIModeling"]
 
+annotation PBI_QueryOrder = ["Comex","fnComexStat","AnoFinal"]
+
 ref table Comex
 ref table Produto
 ref table País

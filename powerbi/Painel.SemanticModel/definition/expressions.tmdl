@@ -20,3 +20,11 @@ expression fnComexStat =
 		    Tabela
 	lineageTag: 4da795b0-d63c-47fe-a1ee-312e8f3c2147
 
+/// Último ano buscado na API do Comex Stat. Trocar para 2027 quando o ano tiver meses suficientes (abril ou maio).
+expression AnoFinal = 2026 meta [IsParameterQuery=true, Type="Number", IsParameterQueryRequired=true]
+	lineageTag: 9219b2c1-9264-4060-b07c-dd1ed2915721
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Number
+

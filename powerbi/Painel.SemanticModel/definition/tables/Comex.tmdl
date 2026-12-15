@@ -117,6 +117,31 @@ table Comex
 		displayFolder: Top 20
 		lineageTag: fc8f70ef-e1c3-4bd2-ae81-afa0d54b4be5
 
+	/// Último mês com dado na base, para o aviso do topo da página.
+	measure 'Dados até' =
+			// Último mês publicado pela API, ignorando qualquer filtro da página
+			VAR ultimo = CALCULATE ( MAX ( Comex[DATA] ), REMOVEFILTERS () )
+			RETURN
+			    "Dados até " & FORMAT ( ultimo, "mmmm", "pt-BR" ) & " de " & YEAR ( ultimo )
+		displayFolder: Textos
+		lineageTag: e0c32ff8-ac8b-4afa-9a7e-2e12140959a7
+
+	/// Período do ano escolhido: o ano inteiro, ou jan–mês quando o ano ainda está incompleto.
+	measure Período =
+			// Ano escolhido no filtro; se o ano ainda não terminou, mostra até o último mês com dado
+			VAR ano = SELECTEDVALUE ( 'Calendário'[ANO] )
+			VAR ultimo = CALCULATE ( MAX ( Comex[DATA] ), REMOVEFILTERS () )
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( ano ), BLANK (),
+			        ano = YEAR ( ultimo ) && MONTH ( ultimo ) < 12,
+			            "jan–" & FORMAT ( ultimo, "mmm", "pt-BR" ) & "/" & ano,
+			        FORMAT ( ano, "0" )
+			    )
+		displayFolder: Textos
+		lineageTag: 8a18eebc-7d3e-4397-927e-c5376c75f892
+
 	column FLUXO
 		dataType: string
 		lineageTag: d6051393-dee3-4eef-97d6-46f1d53f46a6
@@ -179,9 +204,9 @@ table Comex
 		mode: import
 		source =
 				let
-				    // Exportação e importação do agro (Seções I-IV), de 2024 até o ano atual
+				    // Exportação e importação do agro (Seções I-IV), de 2024 até o ano do parâmetro AnoFinal
 				    AnoIni = 2024,
-				    AnoFim = Date.Year(DateTime.LocalNow()),
+				    AnoFim = AnoFinal,
 				    Fluxos = {[api = "export", nome = "Exportação"], [api = "import", nome = "Importação"]},
 				    Chamadas = List.Combine(List.Transform(Fluxos, (f) =>
 				        List.Transform({AnoIni..AnoFim}, (ano) =>
