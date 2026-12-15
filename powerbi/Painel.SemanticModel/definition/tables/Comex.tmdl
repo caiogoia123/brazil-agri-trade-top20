@@ -35,9 +35,12 @@ table Comex
 		lineageTag: 9086f3f2-529e-49b2-b93a-a0fd30b4b68d
 
 	measure 'Var % FOB' = DIVIDE ( [FOB (US$)] - [FOB ano anterior], [FOB ano anterior] )
-		formatString: +0.0%;-0.0%;0.0%
 		displayFolder: Comparação
 		lineageTag: 6c8348a6-729c-4907-8ff7-d3aa5cc141bc
+
+		formatStringDefinition =
+				// Base do ano anterior abaixo de US$ 1 mi: mostra "novo" em vez de +7.780%
+				IF ( [FOB ano anterior] < 1000000, """novo""", "+0.0%;-0.0%;0.0%" )
 
 	measure 'Toneladas ano anterior' =
 			// Mesma regra do FOB ano anterior
@@ -52,9 +55,12 @@ table Comex
 		lineageTag: dec3754d-2903-4f38-a2fe-b36520cf1267
 
 	measure 'Var % Toneladas' = DIVIDE ( [Toneladas] - [Toneladas ano anterior], [Toneladas ano anterior] )
-		formatString: +0.0%;-0.0%;0.0%
 		displayFolder: Comparação
 		lineageTag: 20ac79d8-4424-4a78-be7e-5b9c6e2b99e3
+
+		formatStringDefinition =
+				// Base do ano anterior abaixo de 1.000 t: mostra "novo" em vez de um % gigante
+				IF ( [Toneladas ano anterior] < 1000, """novo""", "+0.0%;-0.0%;0.0%" )
 
 	measure 'FOB Exportação' = CALCULATE ( [FOB (US$)], Comex[FLUXO] = "Exportação" )
 		formatString: #,0
@@ -72,6 +78,44 @@ table Comex
 		formatString: #,0
 		displayFolder: Balança
 		lineageTag: d356be92-157a-4ae8-8d8d-df04143862fd
+
+	measure '% do total' =
+			// Participação no total do fluxo e do período escolhidos
+			// (ignora a linha do visual, mas respeita os filtros da página)
+			DIVIDE (
+			    [FOB (US$)],
+			    CALCULATE ( [FOB (US$)], ALLSELECTED ( Produto ), ALLSELECTED ( 'País' ) )
+			)
+		formatString: 0.0%
+		displayFolder: Top 20
+		lineageTag: dfd84cdb-9dac-4689-8e9f-2ad1c3872396
+
+	measure Posição =
+			// Lugar no ranking por FOB; funciona em visual por produto ou por país
+			IF (
+			    NOT ISBLANK ( [FOB (US$)] ),
+			    SWITCH (
+			        TRUE (),
+			        ISINSCOPE ( Produto[PRODUTO_CURTO] ), RANKX ( ALLSELECTED ( Produto[PRODUTO_CURTO] ), [FOB (US$)] ),
+			        ISINSCOPE ( 'País'[PARCEIRO] ), RANKX ( ALLSELECTED ( 'País'[PARCEIRO] ), [FOB (US$)] ),
+			        ISINSCOPE ( 'País'[PAIS] ), RANKX ( ALLSELECTED ( 'País'[PAIS] ), [FOB (US$)] )
+			    )
+			)
+		formatString: 0
+		displayFolder: Top 20
+		lineageTag: 1538e0ed-d444-4466-b7f6-775d7cf18a45
+
+	measure 'Peso do Top 20 produtos' =
+			// Quanto os 20 maiores produtos somam do total (concentração da pauta)
+			VAR top20 = TOPN ( 20, ALLSELECTED ( Produto[PRODUTO_CURTO] ), [FOB (US$)], DESC )
+			RETURN
+			    DIVIDE (
+			        CALCULATE ( [FOB (US$)], top20 ),
+			        CALCULATE ( [FOB (US$)], ALLSELECTED ( Produto[PRODUTO_CURTO] ) )
+			    )
+		formatString: 0.0%
+		displayFolder: Top 20
+		lineageTag: fc8f70ef-e1c3-4bd2-ae81-afa0d54b4be5
 
 	column FLUXO
 		dataType: string
