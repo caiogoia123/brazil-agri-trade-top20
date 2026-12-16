@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#FFFFFF"/>
+<rect width="1280" height="4" fill="#2457A6"/>
+<line x1="24" y1="62.5" x2="1256" y2="62.5" stroke="#E3E6E9"/>
+<text x="880" y="43" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#1F2328">Exportação</text>
+<rect x="880" y="59" width="80" height="3" fill="#2457A6"/>
+<text x="986" y="43" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#7D848C">Importação</text>
+<rect x="1136" y="20" width="120" height="34" rx="6" fill="#2457A6"/>
+<path d="M1163.01 30h16l-6 7v7l-4-2v-5z" fill="#FFFFFF"/>
+<text x="1188.01" y="43" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">Filtros</text>
+<rect x="24" y="80" width="400" height="96" rx="8" fill="#F8F9FA" stroke="#ECEEF0"/><rect x="440" y="80" width="400" height="96" rx="8" fill="#F8F9FA" stroke="#ECEEF0"/><rect x="856" y="80" width="400" height="96" rx="8" fill="#F8F9FA" stroke="#ECEEF0"/><rect x="24" y="192" width="464" height="508" rx="8" fill="#F8F9FA" stroke="#ECEEF0"/><rect x="504" y="192" width="752" height="240" rx="8" fill="#F8F9FA" stroke="#ECEEF0"/><rect x="504" y="448" width="432" height="252" rx="8" fill="#F8F9FA" stroke="#ECEEF0"/><rect x="952" y="448" width="304" height="252" rx="8" fill="#F8F9FA" stroke="#ECEEF0"/>
+</svg>
