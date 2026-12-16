@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "impFobNumero00000001",
   "position": {
-    "x": 456.40294721584729,
-    "y": 111.31779200386519,
-    "z": 1000,
-    "height": 33.395337601159561,
-    "width": 165.86351008575915,
-    "tabOrder": 0
+    "x": 456.97804147563551,
+    "y": 111.62822387191096,
+    "z": 7000,
+    "height": 32.5582319626407,
+    "width": 187.20983378518403,
+    "tabOrder": 1000
   },
   "visual": {
     "visualType": "cardVisual",
@@ -197,7 +197,7 @@
             "labelDisplayUnits": {
               "expr": {
                 "Literal": {
-                  "Value": "1000000000D"
+                  "Value": "0D"
                 }
               }
             },

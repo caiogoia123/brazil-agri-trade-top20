@@ -4,10 +4,10 @@
   "position": {
     "x": 40,
     "y": 110.9,
-    "z": 1000,
+    "z": 9000,
     "height": 34,
     "width": 146.878668912063,
-    "tabOrder": 1000
+    "tabOrder": 8000
   },
   "visual": {
     "visualType": "cardVisual",
@@ -197,7 +197,7 @@
             "labelDisplayUnits": {
               "expr": {
                 "Literal": {
-                  "Value": "1000000D"
+                  "Value": "0D"
                 }
               }
             },
