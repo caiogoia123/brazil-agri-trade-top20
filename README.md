@@ -60,11 +60,3 @@ The measures sit in `Comex`, grouped in folders: `Valores` (tonnes, FOB, US$/t),
 2. Open `powerbi/Painel.pbip`.
 3. Click Refresh. The data cache is not in the repo, so the report stays empty until the first refresh. If Power BI asks how to connect to the API, choose Anonymous.
 4. To load another year, change the `AnoFinal` parameter in Power Query.
-
-## Things I ran into
-
-- The API returns every column as text. Converting with the "en-US" locale stops the decimal point from being read as a thousands separator.
-- The section filter only accepts Roman numerals. Sending "01" returns an empty list and no error.
-- Some rows have Brazil itself as the partner country, and some have zero value and zero weight. I removed both (771 and 38 rows in the 2024 exports).
-- A few product descriptions contain a non-breaking space, which breaks text matching. The short product names clean it up.
-- The current year is always partial, so every comparison uses the same months of the previous year.

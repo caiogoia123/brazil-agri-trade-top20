@@ -60,11 +60,3 @@ As medidas ficam na `Comex`, em pastas: `Valores` (toneladas, FOB, US$/t), `Comp
 2. Abra `powerbi/Painel.pbip`.
 3. Clique em Atualizar. O cache dos dados não está no repositório, então o painel fica vazio até a primeira atualização. Se o Power BI perguntar como se conectar à API, escolha Anônimo.
 4. Para carregar outro ano, mude o parâmetro `AnoFinal` no Power Query.
-
-## O que deu trabalho
-
-- A API devolve todas as colunas como texto. Converter com a localidade "en-US" evita que o ponto decimal vire separador de milhar.
-- O filtro de seção só aceita algarismos romanos. Mandar "01" devolve uma lista vazia, sem erro.
-- Algumas linhas têm o próprio Brasil como país parceiro, e outras vêm com valor e peso zerados. Tirei as duas (771 e 38 linhas na exportação de 2024).
-- Algumas descrições de produto têm um espaço não separável, que atrapalha a comparação de textos. Os nomes curtos dos produtos já saem limpos.
-- O ano corrente está sempre incompleto, então toda comparação usa os mesmos meses do ano anterior.
