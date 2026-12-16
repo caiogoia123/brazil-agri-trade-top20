@@ -34,10 +34,25 @@ You can filter by year and by country. The 27 EU countries count as one partner,
 
 ## How it's built
 
-- Power Query calls the API once per flow and year (six calls) and builds the fact table `Comex`: month, product (HS4), country, FOB and kg.
-- `Produto`, `País`, `Calendário` and `Anos` are DAX calculated tables. `Produto` adds short product names and `País` groups the EU countries.
-- DAX measures cover tonnes, FOB, the change against the same months of the previous year, and the top 20 share.
+- Power Query calls the API once per flow and year (six calls) and builds the fact table `Comex`. It is the only table that touches the API.
+- The other tables are DAX calculated tables built from `Comex`.
 - The project is saved as `.pbip`, so the model (TMDL) and the report (PBIR) are plain text in git.
+
+## Data model
+
+A star schema: one fact table, three dimension tables and one small helper table.
+
+![Data model](docs/modelo-dados-en.png)
+
+- `Comex` has one row per flow, month, product (HS4) and country, with the FOB value and the net weight in kg. All its columns are hidden except `FLUXO`, so the visuals use the dimension tables and the measures.
+- `Produto` has one row per HS4 code found in `Comex`, with a short name (`PRODUTO_CURTO`), the HS chapter and the section (I to IV).
+- `País` has one row per country. `PARCEIRO` turns the 27 EU members into "União Europeia" and keeps the other names. `BLOCO` tags the EU and Mercosur.
+- `Calendário` has one row per day from January 2024 to December 2026 and is marked as the date table. Month names sort by month number. Auto date/time is off.
+- `Anos` only holds the years. It has no relationship on purpose: it is the axis of the small year columns on the KPI cards and the series of the monthly chart, so every year stays visible while the year filter decides which one is highlighted.
+
+The relationships are many-to-one and filter in one direction, from the dimension to the fact table.
+
+The measures sit in `Comex`, grouped in folders: `Valores` (tonnes, FOB, US$/t), `Comparação` (previous year over the same months, and the % change), `Top 20` (share of the top 20 products, share of tonnes), `Mini-colunas` (values per year for the KPI columns and the line chart, plus the highlight color) and `Textos` (labels such as "+3,4% vs 2025" and "Dados até novembro de 2026").
 
 ## How to open it
 

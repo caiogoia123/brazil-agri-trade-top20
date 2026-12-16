@@ -34,10 +34,25 @@ Dá para filtrar por ano e por país. Os 27 países da União Europeia contam co
 
 ## Como foi feito
 
-- O Power Query chama a API uma vez por fluxo e por ano (seis chamadas) e monta a tabela fato `Comex`: mês, produto (SH4), país, FOB e kg.
-- `Produto`, `País`, `Calendário` e `Anos` são tabelas calculadas em DAX. `Produto` traz nomes curtos e `País` junta os países da União Europeia.
-- As medidas em DAX calculam toneladas, FOB, a variação sobre os mesmos meses do ano anterior e o peso do Top 20.
+- O Power Query chama a API uma vez por fluxo e por ano (seis chamadas) e monta a tabela fato `Comex`. É a única tabela que acessa a API.
+- As outras tabelas são calculadas em DAX a partir da `Comex`.
 - O projeto está salvo como `.pbip`, então o modelo (TMDL) e o relatório (PBIR) ficam em texto no git.
+
+## Modelagem dos dados
+
+Um esquema estrela: uma tabela fato, três dimensões e uma tabela auxiliar pequena.
+
+![Modelo de dados](docs/modelo-dados-pt.png)
+
+- `Comex` tem uma linha por fluxo, mês, produto (SH4) e país, com o valor FOB e o peso líquido em kg. Todas as colunas ficam ocultas, menos `FLUXO`, então os visuais usam as dimensões e as medidas.
+- `Produto` tem uma linha por código SH4 que aparece na `Comex`, com um nome curto (`PRODUTO_CURTO`), o capítulo do SH e a seção (I a IV).
+- `País` tem uma linha por país. `PARCEIRO` junta os 27 países da União Europeia em "União Europeia" e mantém os outros nomes. `BLOCO` marca a União Europeia e o Mercosul.
+- `Calendário` tem uma linha por dia, de janeiro de 2024 a dezembro de 2026, e está marcada como tabela de datas. Os nomes dos meses são ordenados pelo número do mês. A data/hora automática está desligada.
+- `Anos` guarda só os anos. Ela não tem relação de propósito: é o eixo das mini-colunas dos KPIs e a série do gráfico mensal, então todos os anos continuam aparecendo enquanto o filtro de ano escolhe qual fica destacado.
+
+As relações são de muitos para um e filtram numa direção só, da dimensão para a fato.
+
+As medidas ficam na `Comex`, em pastas: `Valores` (toneladas, FOB, US$/t), `Comparação` (ano anterior nos mesmos meses e a variação em %), `Top 20` (peso dos 20 maiores produtos e parte das toneladas), `Mini-colunas` (valores por ano para as colunas dos KPIs e o gráfico de linha, mais a cor de destaque) e `Textos` (rótulos como "+3,4% vs 2025" e "Dados até novembro de 2026").
 
 ## Como abrir
 
