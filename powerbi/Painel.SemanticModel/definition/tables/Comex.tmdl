@@ -3,7 +3,7 @@ table Comex
 
 	/// Valor FOB em dólares. Use sempre com um fluxo escolhido (Exportação ou Importação).
 	measure 'FOB (US$)' = SUM ( Comex[FOB_USD] )
-		formatString: #,0
+		formatString: \U\S\$ #,0
 		displayFolder: Valores
 		lineageTag: 3bf2275a-55c2-4d9c-a066-281e05079796
 
@@ -12,6 +12,8 @@ table Comex
 		formatString: #,0
 		displayFolder: Valores
 		lineageTag: 4cdfb2c0-4bcb-4776-bef9-7f421a87b7a2
+
+		annotation PBI_FormatHint = {"isDecimal":true}
 
 	/// Preço médio em dólares por tonelada.
 	measure US$/t =
@@ -112,7 +114,7 @@ table Comex
 		displayFolder: Top 20
 		lineageTag: 464fc360-8266-4507-a82d-ef031c296e33
 
-	/// Toneladas de cada ano do eixo Anos[ANO], somando só os meses que o ano escolhido já tem (ex.: jan–nov de cada ano). Anos depois do escolhido ficam vazios.
+	/// Toneladas de cada ano do eixo Anos[ANO], somando só os meses que o ano escolhido já tem (ex.: jan–nov de cada ano). Todos os anos aparecem (o ano incompleto, só com os meses que já tem).
 	measure 'Toneladas no período (por ano)' =
 			VAR ultimo = CALCULATE ( MAX ( Comex[DATA] ), REMOVEFILTERS () )
 			VAR ano_escolhido = SELECTEDVALUE ( 'Calendário'[ANO], YEAR ( ultimo ) )
@@ -120,7 +122,7 @@ table Comex
 			VAR ano_coluna = SELECTEDVALUE ( Anos[ANO] )
 			RETURN
 			    IF (
-			        ano_coluna <= ano_escolhido,
+			        NOT ISBLANK ( ano_coluna ),  // todos os anos aparecem; o escolhido fica em cobalto
 			        CALCULATE (
 			            [Toneladas],
 			            REMOVEFILTERS ( 'Calendário' ),
@@ -140,7 +142,7 @@ table Comex
 			VAR ano_coluna = SELECTEDVALUE ( Anos[ANO] )
 			RETURN
 			    IF (
-			        ano_coluna <= ano_escolhido,
+			        NOT ISBLANK ( ano_coluna ),  // todos os anos aparecem; o escolhido fica em cobalto
 			        CALCULATE (
 			            [FOB (US$)],
 			            REMOVEFILTERS ( 'Calendário' ),
@@ -173,7 +175,7 @@ table Comex
 			        TRUE (),
 			        ISBLANK ( [Toneladas] ) || ano <= primeiro_ano, BLANK (),  // 1º ano da base: sem ano anterior para comparar
 			        base < 1000, "novo",
-			        FORMAT ( v, "+0.0%;-0.0%;0.0%", "pt-BR" ) & " vs " & ( ano - 1 )
+			        FORMAT ( v, "+0.0%;-0.0%;0.0%", "pt-BR" )
 			    )
 		displayFolder: Textos
 		lineageTag: 3ab932be-a856-4905-bc23-68033c27fdf1
@@ -199,7 +201,7 @@ table Comex
 	measure 'Produtos no filtro (texto)' =
 			VAR n = COUNTROWS ( FILTER ( VALUES ( Produto[PRODUTO_CURTO] ), [Toneladas] > 0 ) )
 			RETURN
-			    IF ( n > 0, "dos " & FORMAT ( n, "#,0", "pt-BR" ) & " produtos" )
+			    SWITCH ( TRUE (), n = 1, "do volume, com 1 produto", n > 1, "do volume, entre " & FORMAT ( n, "#,0", "pt-BR" ) & " produtos" )
 		displayFolder: Textos
 		lineageTag: 1601447c-29a7-4749-8209-394bbda1b20b
 
@@ -220,6 +222,46 @@ table Comex
 			    SWITCH ( TRUE (), ISBLANK ( v ) || base < 1000000, "#59636E", v >= 0, "#1E7B4A", "#B42318" )
 		displayFolder: Textos
 		lineageTag: 8197ad1a-612a-4ecb-9c20-292f217eebd4
+
+	/// Parte cinza da barra do card Peso do Top 20 (100% menos o peso).
+	measure 'Restante do Top 20' = 1 - [Peso do Top 20 produtos]
+		formatString: 0.0%
+		isHidden
+		displayFolder: Top 20
+		lineageTag: ee866d8e-5827-43dd-bf67-2e129cf395af
+
+	measure 'Toneladas Label' = SUM ( Comex[KG] ) / 1000
+		formatString: #,0
+		displayFolder: Valores
+		lineageTag: 3467e62e-f480-44f3-9a80-874c5b9e9450
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	/// Toneladas de cada ano da legenda (Anos[ANO]) no mês do eixo. Troca o filtro de ano da página pelo ano da
+	/// linha, para o gráfico mostrar sempre os três anos.
+	measure 'Toneladas por ano (linha)' =
+			VAR ano_linha = SELECTEDVALUE ( Anos[ANO] )
+			RETURN
+			    CALCULATE ( [Toneladas], REMOVEFILTERS ( 'Calendário'[ANO] ), 'Calendário'[ANO] = ano_linha )
+		formatString: #,0
+		displayFolder: Mini-colunas
+		lineageTag: 74615983-96df-4dc4-a420-cb7ff67bbbd9
+
+	measure 'Var Toneladas (texto) KPI' =
+			VAR ultimo = CALCULATE ( MAX ( Comex[DATA] ), REMOVEFILTERS () )
+			VAR primeiro_ano = YEAR ( CALCULATE ( MIN ( Comex[DATA] ), REMOVEFILTERS () ) )
+			VAR ano = SELECTEDVALUE ( 'Calendário'[ANO], YEAR ( ultimo ) )
+			VAR base = [Toneladas ano anterior]
+			VAR v = [Var % Toneladas]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( [Toneladas] ) || ano <= primeiro_ano, BLANK (),  // 1º ano da base: sem ano anterior para comparar
+			        base < 1000, "novo",
+			        FORMAT ( v, "+0.0%;-0.0%;0.0%", "pt-BR" ) & " vs " & ( ano - 1 )
+			    )
+		displayFolder: Textos
+		lineageTag: 70fec90a-d378-4e20-919c-085b5904fb5c
 
 	column FLUXO
 		dataType: string

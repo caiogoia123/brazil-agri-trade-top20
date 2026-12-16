@@ -1,2 +1,3219 @@
 cultureInfo pt-BR
 
+	linguisticMetadata =
+			{
+			  "Version": "4.1.0",
+			  "Language": "en-US",
+			  "Entities": {
+			    "comex": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Comex"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "comex": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "comex.fluxo": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Comex",
+			          "ConceptualProperty": "FLUXO"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "fluxo": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "comex.ano": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Comex",
+			          "ConceptualProperty": "ANO"
+			        }
+			      },
+			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden"
+			      },
+			      "Terms": [
+			        {
+			          "ano": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "comex.mes_num": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Comex",
+			          "ConceptualProperty": "MES_NUM"
+			        }
+			      },
+			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden"
+			      },
+			      "Terms": [
+			        {
+			          "mes num": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "me num": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.78
+			          }
+			        },
+			        {
+			          "MES_NUM": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "me number": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        }
+			      ]
+			    },
+			    "comex.data": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Comex",
+			          "ConceptualProperty": "DATA"
+			        }
+			      },
+			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden"
+			      },
+			      "Terms": [
+			        {
+			          "data": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "date": {
+			            "State": "Generated",
+			            "Weight": 0.7
+			          }
+			        },
+			        {
+			          "information": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.736
+			          }
+			        },
+			        {
+			          "fact": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.736
+			          }
+			        },
+			        {
+			          "info": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.736
+			          }
+			        },
+			        {
+			          "statistic": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.736
+			          }
+			        },
+			        {
+			          "document": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.714
+			          }
+			        },
+			        {
+			          "figure": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.714
+			          }
+			        },
+			        {
+			          "record": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.714
+			          }
+			        }
+			      ],
+			      "SemanticType": "Time"
+			    },
+			    "comex.sh_4": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Comex",
+			          "ConceptualProperty": "SH4"
+			        }
+			      },
+			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden"
+			      },
+			      "Terms": [
+			        {
+			          "sh 4": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "SH4": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "comex.desc_sh_4": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Comex",
+			          "ConceptualProperty": "DESC_SH4"
+			        }
+			      },
+			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden"
+			      },
+			      "Terms": [
+			        {
+			          "desc sh 4": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "DESC_SH4": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "description sh 4": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        }
+			      ]
+			    },
+			    "comex.pais": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Comex",
+			          "ConceptualProperty": "PAIS"
+			        }
+			      },
+			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden"
+			      },
+			      "Terms": [
+			        {
+			          "pais": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "comex.fob_usd": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Comex",
+			          "ConceptualProperty": "FOB_USD"
+			        }
+			      },
+			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden"
+			      },
+			      "Terms": [
+			        {
+			          "fob usd": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "FOB_USD": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "usd": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        }
+			      ]
+			    },
+			    "comex.kg": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Comex",
+			          "ConceptualProperty": "KG"
+			        }
+			      },
+			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden"
+			      },
+			      "Terms": [
+			        {
+			          "kg": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "comex.fob_us": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Comex",
+			          "ConceptualProperty": "FOB (US$)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "fob (us$)": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "fob": {
+			            "State": "Generated",
+			            "Weight": 0.75
+			          }
+			        },
+			        {
+			          "fob (us dollar )": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.624
+			          }
+			        }
+			      ]
+			    },
+			    "comex.toneladas": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Comex",
+			          "ConceptualProperty": "Toneladas"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "toneladas": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "comex.US_t": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Comex",
+			          "ConceptualProperty": "US$/t"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "US$/t": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "US$": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "US $ t": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "t": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "us dollar": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.75
+			          }
+			        },
+			        {
+			          "us dollar /t": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.617
+			          }
+			        },
+			        {
+			          "us dollar t": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        }
+			      ]
+			    },
+			    "comex.FOB_ano_anterior": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Comex",
+			          "ConceptualProperty": "FOB ano anterior"
+			        }
+			      },
+			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden"
+			      },
+			      "Terms": [
+			        {
+			          "FOB ano anterior": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "comex.var__FOB": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Comex",
+			          "ConceptualProperty": "Var % FOB"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "var % FOB": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "var percentage fob": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        },
+			        {
+			          "var pct fob": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        }
+			      ]
+			    },
+			    "comex.toneladas_ano_anterior": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Comex",
+			          "ConceptualProperty": "Toneladas ano anterior"
+			        }
+			      },
+			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden"
+			      },
+			      "Terms": [
+			        {
+			          "toneladas ano anterior": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "comex.var__toneladas": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Comex",
+			          "ConceptualProperty": "Var % Toneladas"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "var % toneladas": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "var percentage tonelada": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        },
+			        {
+			          "var pct tonelada": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        }
+			      ]
+			    },
+			    "comex.peso_do_top_20_produtos": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Comex",
+			          "ConceptualProperty": "Peso do Top 20 produtos"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "peso do top 20 produtos": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "peso do best 20 produto": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.605
+			          }
+			        },
+			        {
+			          "peso do first 20 produto": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.605
+			          }
+			        },
+			        {
+			          "peso do leading 20 produto": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.605
+			          }
+			        },
+			        {
+			          "peso do maximum 20 produto": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.605
+			          }
+			        },
+			        {
+			          "peso do peak 20 produto": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.605
+			          }
+			        },
+			        {
+			          "peso do upper 20 produto": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.605
+			          }
+			        }
+			      ]
+			    },
+			    "comex.dados_até": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Comex",
+			          "ConceptualProperty": "Dados até"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "dados até": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "comex.período": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Comex",
+			          "ConceptualProperty": "Período"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "período": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "comex.das_toneladas": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Comex",
+			          "ConceptualProperty": "% das toneladas"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "% das toneladas": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "percentage das tonelada": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        },
+			        {
+			          "pct das tonelada": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        },
+			        {
+			          "%": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "comex.toneladas_no_período_por_ano": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Comex",
+			          "ConceptualProperty": "Toneladas no período (por ano)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "toneladas no período (por ano)": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "toneladas no período": {
+			            "State": "Generated",
+			            "Weight": 0.75
+			          }
+			        }
+			      ]
+			    },
+			    "comex.FOB_no_período_por_ano": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Comex",
+			          "ConceptualProperty": "FOB no período (por ano)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "FOB no período (por ano)": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "FOB no período": {
+			            "State": "Generated",
+			            "Weight": 0.75
+			          }
+			        }
+			      ]
+			    },
+			    "comex.cor_do_ano": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Comex",
+			          "ConceptualProperty": "Cor do ano"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "cor do ano": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "comex.var_toneladas_texto": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Comex",
+			          "ConceptualProperty": "Var Toneladas (texto)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "var toneladas (texto)": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "var toneladas": {
+			            "State": "Generated",
+			            "Weight": 0.75
+			          }
+			        },
+			        {
+			          "Var YOY": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "comex.var_FOB_texto": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Comex",
+			          "ConceptualProperty": "Var FOB (texto)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "var FOB (texto)": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "var FOB": {
+			            "State": "Generated",
+			            "Weight": 0.75
+			          }
+			        }
+			      ]
+			    },
+			    "comex.produtos_no_filtro_texto": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Comex",
+			          "ConceptualProperty": "Produtos no filtro (texto)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "produtos no filtro (texto)": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "produtos no filtro": {
+			            "State": "Generated",
+			            "Weight": 0.75
+			          }
+			        }
+			      ]
+			    },
+			    "comex.cor_var_toneladas": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Comex",
+			          "ConceptualProperty": "Cor var toneladas"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "cor var toneladas": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "comex.cor_var_FOB": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Comex",
+			          "ConceptualProperty": "Cor var FOB"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "cor var FOB": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "comex.restante_do_top_20": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Comex",
+			          "ConceptualProperty": "Restante do Top 20"
+			        }
+			      },
+			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden"
+			      },
+			      "Terms": [
+			        {
+			          "restante do top 20": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "restante do best 20": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.599
+			          }
+			        },
+			        {
+			          "restante do first 20": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.599
+			          }
+			        },
+			        {
+			          "restante do leading 20": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.599
+			          }
+			        },
+			        {
+			          "restante do maximum 20": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.599
+			          }
+			        },
+			        {
+			          "restante do peak 20": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.599
+			          }
+			        },
+			        {
+			          "restante do upper 20": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.599
+			          }
+			        }
+			      ]
+			    },
+			    "comex.toneladas_label": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Comex",
+			          "ConceptualProperty": "Toneladas Label"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "toneladas label": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "tonelada sticker": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.75
+			          }
+			        },
+			        {
+			          "tonelada tag": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        },
+			        {
+			          "tonelada decal": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        },
+			        {
+			          "tonelada name tag": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.589
+			          }
+			        },
+			        {
+			          "Toneladas": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "comex.entity__var__FOB_FormatString": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Comex",
+			          "ConceptualProperty": "_Var % FOB FormatString"
+			        }
+			      },
+			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden"
+			      },
+			      "Terms": [
+			        {
+			          "_var % FOB FormatString": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "_var percentage fob formatstring": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.624
+			          }
+			        },
+			        {
+			          "_var pct fob formatstring": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.605
+			          }
+			        }
+			      ]
+			    },
+			    "comex.entity__var__toneladas_FormatString": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Comex",
+			          "ConceptualProperty": "_Var % Toneladas FormatString"
+			        }
+			      },
+			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden"
+			      },
+			      "Terms": [
+			        {
+			          "_var % toneladas FormatString": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "_var percentage tonelada formatstring": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.624
+			          }
+			        },
+			        {
+			          "_var pct tonelada formatstring": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.605
+			          }
+			        }
+			      ]
+			    },
+			    "produto": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Produto"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "produto": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "produto.sh_4": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Produto",
+			          "ConceptualProperty": "SH4"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "sh 4": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "SH4": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "produto.desc_sh_4": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Produto",
+			          "ConceptualProperty": "DESC_SH4"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "desc sh 4": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "DESC_SH4": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "description sh 4": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        }
+			      ]
+			    },
+			    "produto.produto_curto": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Produto",
+			          "ConceptualProperty": "PRODUTO_CURTO"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "produto curto": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "PRODUTO_CURTO": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "Produto": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "produto.sh_2": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Produto",
+			          "ConceptualProperty": "SH2"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "sh 2": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "SH2": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "produto.secao": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Produto",
+			          "ConceptualProperty": "SECAO"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "secao": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "Seção": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "país": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "País"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "país": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "país.pais": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "País",
+			          "ConceptualProperty": "PAIS"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "pais": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "país.parceiro": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "País",
+			          "ConceptualProperty": "PARCEIRO"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "parceiro": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "País": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "país.bloco": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "País",
+			          "ConceptualProperty": "BLOCO"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "bloco": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "calendário": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Calendário"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "calendário": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "calendário.data": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Calendário",
+			          "ConceptualProperty": "Data"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "data": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "date": {
+			            "State": "Generated",
+			            "Weight": 0.7
+			          }
+			        },
+			        {
+			          "information": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.736
+			          }
+			        },
+			        {
+			          "fact": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.736
+			          }
+			        },
+			        {
+			          "info": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.736
+			          }
+			        },
+			        {
+			          "statistic": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.736
+			          }
+			        },
+			        {
+			          "document": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.714
+			          }
+			        },
+			        {
+			          "figure": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.714
+			          }
+			        },
+			        {
+			          "record": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.714
+			          }
+			        }
+			      ],
+			      "SemanticType": "Time"
+			    },
+			    "calendário.ano": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Calendário",
+			          "ConceptualProperty": "ANO"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "ano": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "calendário.mes_num": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Calendário",
+			          "ConceptualProperty": "MES_NUM"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "mes num": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "me num": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.78
+			          }
+			        },
+			        {
+			          "MES_NUM": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "me number": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        }
+			      ]
+			    },
+			    "calendário.me": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Calendário",
+			          "ConceptualProperty": "MES"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "me": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "calendário.ano_me": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Calendário",
+			          "ConceptualProperty": "ANO_MES"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "ano me": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "ANO_MES": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "calendário.ano_mes_num": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Calendário",
+			          "ConceptualProperty": "ANO_MES_NUM"
+			        }
+			      },
+			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden"
+			      },
+			      "Terms": [
+			        {
+			          "ano mes num": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "ano me num": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.78
+			          }
+			        },
+			        {
+			          "ANO_MES_NUM": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "ano me number": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.739
+			          }
+			        }
+			      ]
+			    },
+			    "ano": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Anos"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "ano": {
+			            "State": "Generated",
+			            "Weight": 0.87
+			          }
+			        }
+			      ]
+			    },
+			    "ano.ano": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Anos",
+			          "ConceptualProperty": "ANO"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "ano": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "comex.toneladas_por_ano_linha": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Comex",
+			          "ConceptualProperty": "Toneladas por ano (linha)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "toneladas por ano (linha)": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "toneladas por ano": {
+			            "State": "Generated",
+			            "Weight": 0.75
+			          }
+			        }
+			      ]
+			    },
+			    "comex.var_toneladas_texto_KPI": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Comex",
+			          "ConceptualProperty": "Var Toneladas (texto) KPI"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "var toneladas (texto) KPI": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    }
+			  },
+			  "Relationships": {
+			    "comex_has_var_toneladas_texto_KPI": {
+			      "Binding": {
+			        "ConceptualEntity": "Comex"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "comex": {
+			          "Target": {
+			            "Entity": "comex"
+			          }
+			        },
+			        "comex.var_toneladas_texto_KPI": {
+			          "Target": {
+			            "Entity": "comex.var_toneladas_texto_KPI"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "comex"
+			            },
+			            "Object": {
+			              "Role": "comex.var_toneladas_texto_KPI"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "comex_have_var_toneladas_texto_KPI"
+			        }
+			      ]
+			    },
+			    "calendário_has_comex_var_toneladas_texto_KPI": {
+			      "Binding": {
+			        "ConceptualEntity": "Calendário"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "calendário": {
+			          "Target": {
+			            "Entity": "calendário"
+			          }
+			        },
+			        "comex.var_toneladas_texto_KPI": {
+			          "Target": {
+			            "Entity": "comex.var_toneladas_texto_KPI"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "calendário"
+			            },
+			            "Object": {
+			              "Role": "comex.var_toneladas_texto_KPI"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "calendários_have_var_toneladas_texto_KPI"
+			        }
+			      ]
+			    },
+			    "comex_has_toneladas_por_ano_linha": {
+			      "Binding": {
+			        "ConceptualEntity": "Comex"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "comex": {
+			          "Target": {
+			            "Entity": "comex"
+			          }
+			        },
+			        "comex.toneladas_por_ano_linha": {
+			          "Target": {
+			            "Entity": "comex.toneladas_por_ano_linha"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "comex"
+			            },
+			            "Object": {
+			              "Role": "comex.toneladas_por_ano_linha"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "comex_have_toneladas_por_ano_linha"
+			        }
+			      ]
+			    },
+			    "ano_has_ano": {
+			      "Binding": {
+			        "ConceptualEntity": "Anos"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "ano": {
+			          "Target": {
+			            "Entity": "ano"
+			          }
+			        },
+			        "ano.ano": {
+			          "Target": {
+			            "Entity": "ano.ano"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "ano"
+			            },
+			            "Object": {
+			              "Role": "ano.ano"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "anos_have_anos"
+			        }
+			      ]
+			    },
+			    "calendário_has_ano_me": {
+			      "Binding": {
+			        "ConceptualEntity": "Calendário"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "calendário": {
+			          "Target": {
+			            "Entity": "calendário"
+			          }
+			        },
+			        "calendário.ano_me": {
+			          "Target": {
+			            "Entity": "calendário.ano_me"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "calendário"
+			            },
+			            "Object": {
+			              "Role": "calendário.ano_me"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "calendários_have_ano_me"
+			        }
+			      ]
+			    },
+			    "calendário_has_me": {
+			      "Binding": {
+			        "ConceptualEntity": "Calendário"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "calendário": {
+			          "Target": {
+			            "Entity": "calendário"
+			          }
+			        },
+			        "calendário.me": {
+			          "Target": {
+			            "Entity": "calendário.me"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "calendário"
+			            },
+			            "Object": {
+			              "Role": "calendário.me"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "calendários_have_me"
+			        }
+			      ]
+			    },
+			    "calendário_has_mes_num": {
+			      "Binding": {
+			        "ConceptualEntity": "Calendário"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "calendário": {
+			          "Target": {
+			            "Entity": "calendário"
+			          }
+			        },
+			        "calendário.mes_num": {
+			          "Target": {
+			            "Entity": "calendário.mes_num"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "calendário"
+			            },
+			            "Object": {
+			              "Role": "calendário.mes_num"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "calendários_have_mes_nums"
+			        }
+			      ]
+			    },
+			    "calendário_has_ano": {
+			      "Binding": {
+			        "ConceptualEntity": "Calendário"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "calendário": {
+			          "Target": {
+			            "Entity": "calendário"
+			          }
+			        },
+			        "calendário.ano": {
+			          "Target": {
+			            "Entity": "calendário.ano"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "calendário"
+			            },
+			            "Object": {
+			              "Role": "calendário.ano"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "calendários_have_anos"
+			        }
+			      ]
+			    },
+			    "calendário_has_data": {
+			      "Binding": {
+			        "ConceptualEntity": "Calendário"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "calendário": {
+			          "Target": {
+			            "Entity": "calendário"
+			          }
+			        },
+			        "calendário.data": {
+			          "Target": {
+			            "Entity": "calendário.data"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "calendário"
+			            },
+			            "Object": {
+			              "Role": "calendário.data"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "calendários_have_data"
+			        }
+			      ]
+			    },
+			    "país_has_bloco": {
+			      "Binding": {
+			        "ConceptualEntity": "País"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "país": {
+			          "Target": {
+			            "Entity": "país"
+			          }
+			        },
+			        "país.bloco": {
+			          "Target": {
+			            "Entity": "país.bloco"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "país"
+			            },
+			            "Object": {
+			              "Role": "país.bloco"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "país_have_blocos"
+			        }
+			      ]
+			    },
+			    "país_has_parceiro": {
+			      "Binding": {
+			        "ConceptualEntity": "País"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "país": {
+			          "Target": {
+			            "Entity": "país"
+			          }
+			        },
+			        "país.parceiro": {
+			          "Target": {
+			            "Entity": "país.parceiro"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "país"
+			            },
+			            "Object": {
+			              "Role": "país.parceiro"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "país_have_parceiros"
+			        }
+			      ]
+			    },
+			    "país_has_pais": {
+			      "Binding": {
+			        "ConceptualEntity": "País"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "país": {
+			          "Target": {
+			            "Entity": "país"
+			          }
+			        },
+			        "país.pais": {
+			          "Target": {
+			            "Entity": "país.pais"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "país"
+			            },
+			            "Object": {
+			              "Role": "país.pais"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "país_have_paises"
+			        }
+			      ]
+			    },
+			    "produto_has_secao": {
+			      "Binding": {
+			        "ConceptualEntity": "Produto"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "produto": {
+			          "Target": {
+			            "Entity": "produto"
+			          }
+			        },
+			        "produto.secao": {
+			          "Target": {
+			            "Entity": "produto.secao"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "produto"
+			            },
+			            "Object": {
+			              "Role": "produto.secao"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "produtos_have_secaos"
+			        }
+			      ]
+			    },
+			    "produto_has_sh_2": {
+			      "Binding": {
+			        "ConceptualEntity": "Produto"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "produto": {
+			          "Target": {
+			            "Entity": "produto"
+			          }
+			        },
+			        "produto.sh_2": {
+			          "Target": {
+			            "Entity": "produto.sh_2"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "produto"
+			            },
+			            "Object": {
+			              "Role": "produto.sh_2"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "produtos_have_sh_2"
+			        }
+			      ]
+			    },
+			    "produto_has_produto_curto": {
+			      "Binding": {
+			        "ConceptualEntity": "Produto"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "produto": {
+			          "Target": {
+			            "Entity": "produto"
+			          }
+			        },
+			        "produto.produto_curto": {
+			          "Target": {
+			            "Entity": "produto.produto_curto"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "produto"
+			            },
+			            "Object": {
+			              "Role": "produto.produto_curto"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "produtos_have_produto_curtos"
+			        }
+			      ]
+			    },
+			    "produto_has_desc_sh_4": {
+			      "Binding": {
+			        "ConceptualEntity": "Produto"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "produto": {
+			          "Target": {
+			            "Entity": "produto"
+			          }
+			        },
+			        "produto.desc_sh_4": {
+			          "Target": {
+			            "Entity": "produto.desc_sh_4"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "produto"
+			            },
+			            "Object": {
+			              "Role": "produto.desc_sh_4"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "produtos_have_desc_sh_4"
+			        }
+			      ]
+			    },
+			    "produto_has_sh_4": {
+			      "Binding": {
+			        "ConceptualEntity": "Produto"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "produto": {
+			          "Target": {
+			            "Entity": "produto"
+			          }
+			        },
+			        "produto.sh_4": {
+			          "Target": {
+			            "Entity": "produto.sh_4"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "produto"
+			            },
+			            "Object": {
+			              "Role": "produto.sh_4"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "produtos_have_sh_4"
+			        }
+			      ]
+			    },
+			    "comex_has_toneladas_label": {
+			      "Binding": {
+			        "ConceptualEntity": "Comex"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "comex": {
+			          "Target": {
+			            "Entity": "comex"
+			          }
+			        },
+			        "comex.toneladas_label": {
+			          "Target": {
+			            "Entity": "comex.toneladas_label"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "comex"
+			            },
+			            "Object": {
+			              "Role": "comex.toneladas_label"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "comex_have_toneladas_label"
+			        }
+			      ]
+			    },
+			    "comex_has_cor_var_FOB": {
+			      "Binding": {
+			        "ConceptualEntity": "Comex"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "comex": {
+			          "Target": {
+			            "Entity": "comex"
+			          }
+			        },
+			        "comex.cor_var_FOB": {
+			          "Target": {
+			            "Entity": "comex.cor_var_FOB"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "comex"
+			            },
+			            "Object": {
+			              "Role": "comex.cor_var_FOB"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "comex_have_cor_var_FOB"
+			        }
+			      ]
+			    },
+			    "comex_has_cor_var_toneladas": {
+			      "Binding": {
+			        "ConceptualEntity": "Comex"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "comex": {
+			          "Target": {
+			            "Entity": "comex"
+			          }
+			        },
+			        "comex.cor_var_toneladas": {
+			          "Target": {
+			            "Entity": "comex.cor_var_toneladas"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "comex"
+			            },
+			            "Object": {
+			              "Role": "comex.cor_var_toneladas"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "comex_have_cor_var_toneladas"
+			        }
+			      ]
+			    },
+			    "produto_has_comex_produtos_no_filtro_texto": {
+			      "Binding": {
+			        "ConceptualEntity": "Produto"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "produto": {
+			          "Target": {
+			            "Entity": "produto"
+			          }
+			        },
+			        "comex.produtos_no_filtro_texto": {
+			          "Target": {
+			            "Entity": "comex.produtos_no_filtro_texto"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "produto"
+			            },
+			            "Object": {
+			              "Role": "comex.produtos_no_filtro_texto"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "produtos_have_produtos_no_filtro_texto"
+			        }
+			      ]
+			    },
+			    "comex_has_var_FOB_texto": {
+			      "Binding": {
+			        "ConceptualEntity": "Comex"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "comex": {
+			          "Target": {
+			            "Entity": "comex"
+			          }
+			        },
+			        "comex.var_FOB_texto": {
+			          "Target": {
+			            "Entity": "comex.var_FOB_texto"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "comex"
+			            },
+			            "Object": {
+			              "Role": "comex.var_FOB_texto"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "comex_have_var_FOB_texto"
+			        }
+			      ]
+			    },
+			    "calendário_has_comex_var_FOB_texto": {
+			      "Binding": {
+			        "ConceptualEntity": "Calendário"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "calendário": {
+			          "Target": {
+			            "Entity": "calendário"
+			          }
+			        },
+			        "comex.var_FOB_texto": {
+			          "Target": {
+			            "Entity": "comex.var_FOB_texto"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "calendário"
+			            },
+			            "Object": {
+			              "Role": "comex.var_FOB_texto"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "calendários_have_var_FOB_texto"
+			        }
+			      ]
+			    },
+			    "comex_has_var_toneladas_texto": {
+			      "Binding": {
+			        "ConceptualEntity": "Comex"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "comex": {
+			          "Target": {
+			            "Entity": "comex"
+			          }
+			        },
+			        "comex.var_toneladas_texto": {
+			          "Target": {
+			            "Entity": "comex.var_toneladas_texto"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "comex"
+			            },
+			            "Object": {
+			              "Role": "comex.var_toneladas_texto"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "comex_have_var_toneladas_texto"
+			        }
+			      ]
+			    },
+			    "calendário_has_comex_var_toneladas_texto": {
+			      "Binding": {
+			        "ConceptualEntity": "Calendário"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "calendário": {
+			          "Target": {
+			            "Entity": "calendário"
+			          }
+			        },
+			        "comex.var_toneladas_texto": {
+			          "Target": {
+			            "Entity": "comex.var_toneladas_texto"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "calendário"
+			            },
+			            "Object": {
+			              "Role": "comex.var_toneladas_texto"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "calendários_have_var_toneladas_texto"
+			        }
+			      ]
+			    },
+			    "comex_has_cor_do_ano": {
+			      "Binding": {
+			        "ConceptualEntity": "Comex"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "comex": {
+			          "Target": {
+			            "Entity": "comex"
+			          }
+			        },
+			        "comex.cor_do_ano": {
+			          "Target": {
+			            "Entity": "comex.cor_do_ano"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "comex"
+			            },
+			            "Object": {
+			              "Role": "comex.cor_do_ano"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "comex_have_cor_do_ano"
+			        }
+			      ]
+			    },
+			    "calendário_has_comex_cor_do_ano": {
+			      "Binding": {
+			        "ConceptualEntity": "Calendário"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "calendário": {
+			          "Target": {
+			            "Entity": "calendário"
+			          }
+			        },
+			        "comex.cor_do_ano": {
+			          "Target": {
+			            "Entity": "comex.cor_do_ano"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "calendário"
+			            },
+			            "Object": {
+			              "Role": "comex.cor_do_ano"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "calendários_have_cor_do_ano"
+			        }
+			      ]
+			    },
+			    "ano_has_comex_cor_do_ano": {
+			      "Binding": {
+			        "ConceptualEntity": "Anos"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "ano": {
+			          "Target": {
+			            "Entity": "ano"
+			          }
+			        },
+			        "comex.cor_do_ano": {
+			          "Target": {
+			            "Entity": "comex.cor_do_ano"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "ano"
+			            },
+			            "Object": {
+			              "Role": "comex.cor_do_ano"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "anos_have_cor_do_ano"
+			        }
+			      ]
+			    },
+			    "comex_has_FOB_no_período_por_ano": {
+			      "Binding": {
+			        "ConceptualEntity": "Comex"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "comex": {
+			          "Target": {
+			            "Entity": "comex"
+			          }
+			        },
+			        "comex.FOB_no_período_por_ano": {
+			          "Target": {
+			            "Entity": "comex.FOB_no_período_por_ano"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "comex"
+			            },
+			            "Object": {
+			              "Role": "comex.FOB_no_período_por_ano"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "comex_have_FOB_no_período_por_ano"
+			        }
+			      ]
+			    },
+			    "ano_has_comex_FOB_no_período_por_ano": {
+			      "Binding": {
+			        "ConceptualEntity": "Anos"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "ano": {
+			          "Target": {
+			            "Entity": "ano"
+			          }
+			        },
+			        "comex.FOB_no_período_por_ano": {
+			          "Target": {
+			            "Entity": "comex.FOB_no_período_por_ano"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "ano"
+			            },
+			            "Object": {
+			              "Role": "comex.FOB_no_período_por_ano"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "anos_have_FOB_no_período_por_ano"
+			        }
+			      ]
+			    },
+			    "comex_has_toneladas_no_período_por_ano": {
+			      "Binding": {
+			        "ConceptualEntity": "Comex"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "comex": {
+			          "Target": {
+			            "Entity": "comex"
+			          }
+			        },
+			        "comex.toneladas_no_período_por_ano": {
+			          "Target": {
+			            "Entity": "comex.toneladas_no_período_por_ano"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "comex"
+			            },
+			            "Object": {
+			              "Role": "comex.toneladas_no_período_por_ano"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "comex_have_toneladas_no_período_por_ano"
+			        }
+			      ]
+			    },
+			    "ano_has_comex_toneladas_no_período_por_ano": {
+			      "Binding": {
+			        "ConceptualEntity": "Anos"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "ano": {
+			          "Target": {
+			            "Entity": "ano"
+			          }
+			        },
+			        "comex.toneladas_no_período_por_ano": {
+			          "Target": {
+			            "Entity": "comex.toneladas_no_período_por_ano"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "ano"
+			            },
+			            "Object": {
+			              "Role": "comex.toneladas_no_período_por_ano"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "anos_have_toneladas_no_período_por_ano"
+			        }
+			      ]
+			    },
+			    "comex_has_das_toneladas": {
+			      "Binding": {
+			        "ConceptualEntity": "Comex"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "comex": {
+			          "Target": {
+			            "Entity": "comex"
+			          }
+			        },
+			        "comex.das_toneladas": {
+			          "Target": {
+			            "Entity": "comex.das_toneladas"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "comex"
+			            },
+			            "Object": {
+			              "Role": "comex.das_toneladas"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "comex_have__das_toneladas"
+			        }
+			      ]
+			    },
+			    "comex_has_período": {
+			      "Binding": {
+			        "ConceptualEntity": "Comex"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "comex": {
+			          "Target": {
+			            "Entity": "comex"
+			          }
+			        },
+			        "comex.período": {
+			          "Target": {
+			            "Entity": "comex.período"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "comex"
+			            },
+			            "Object": {
+			              "Role": "comex.período"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "comex_have_período"
+			        }
+			      ]
+			    },
+			    "calendário_has_comex_período": {
+			      "Binding": {
+			        "ConceptualEntity": "Calendário"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "calendário": {
+			          "Target": {
+			            "Entity": "calendário"
+			          }
+			        },
+			        "comex.período": {
+			          "Target": {
+			            "Entity": "comex.período"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "calendário"
+			            },
+			            "Object": {
+			              "Role": "comex.período"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "calendários_have_período"
+			        }
+			      ]
+			    },
+			    "comex_has_dados_até": {
+			      "Binding": {
+			        "ConceptualEntity": "Comex"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "comex": {
+			          "Target": {
+			            "Entity": "comex"
+			          }
+			        },
+			        "comex.dados_até": {
+			          "Target": {
+			            "Entity": "comex.dados_até"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "comex"
+			            },
+			            "Object": {
+			              "Role": "comex.dados_até"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "comex_have_dados_até"
+			        }
+			      ]
+			    },
+			    "comex_has_peso_do_top_20_produtos": {
+			      "Binding": {
+			        "ConceptualEntity": "Comex"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "comex": {
+			          "Target": {
+			            "Entity": "comex"
+			          }
+			        },
+			        "comex.peso_do_top_20_produtos": {
+			          "Target": {
+			            "Entity": "comex.peso_do_top_20_produtos"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "comex"
+			            },
+			            "Object": {
+			              "Role": "comex.peso_do_top_20_produtos"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "comex_have_peso_do_top_20_produtos"
+			        }
+			      ]
+			    },
+			    "comex_has_var__toneladas": {
+			      "Binding": {
+			        "ConceptualEntity": "Comex"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "comex": {
+			          "Target": {
+			            "Entity": "comex"
+			          }
+			        },
+			        "comex.var__toneladas": {
+			          "Target": {
+			            "Entity": "comex.var__toneladas"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "comex"
+			            },
+			            "Object": {
+			              "Role": "comex.var__toneladas"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "comex_have_var__toneladas"
+			        }
+			      ]
+			    },
+			    "comex_has_var__FOB": {
+			      "Binding": {
+			        "ConceptualEntity": "Comex"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "comex": {
+			          "Target": {
+			            "Entity": "comex"
+			          }
+			        },
+			        "comex.var__FOB": {
+			          "Target": {
+			            "Entity": "comex.var__FOB"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "comex"
+			            },
+			            "Object": {
+			              "Role": "comex.var__FOB"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "comex_have_var__FOB"
+			        }
+			      ]
+			    },
+			    "comex_has_US_t": {
+			      "Binding": {
+			        "ConceptualEntity": "Comex"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "comex": {
+			          "Target": {
+			            "Entity": "comex"
+			          }
+			        },
+			        "comex.US_t": {
+			          "Target": {
+			            "Entity": "comex.US_t"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "comex"
+			            },
+			            "Object": {
+			              "Role": "comex.US_t"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "comex_have_US_t"
+			        }
+			      ]
+			    },
+			    "comex_has_toneladas": {
+			      "Binding": {
+			        "ConceptualEntity": "Comex"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "comex": {
+			          "Target": {
+			            "Entity": "comex"
+			          }
+			        },
+			        "comex.toneladas": {
+			          "Target": {
+			            "Entity": "comex.toneladas"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "comex"
+			            },
+			            "Object": {
+			              "Role": "comex.toneladas"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "comex_have_toneladas"
+			        }
+			      ]
+			    },
+			    "comex_has_fob_us": {
+			      "Binding": {
+			        "ConceptualEntity": "Comex"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "comex": {
+			          "Target": {
+			            "Entity": "comex"
+			          }
+			        },
+			        "comex.fob_us": {
+			          "Target": {
+			            "Entity": "comex.fob_us"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "comex"
+			            },
+			            "Object": {
+			              "Role": "comex.fob_us"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "comex_have_fob_us"
+			        }
+			      ]
+			    },
+			    "comex_has_fluxo": {
+			      "Binding": {
+			        "ConceptualEntity": "Comex"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "comex": {
+			          "Target": {
+			            "Entity": "comex"
+			          }
+			        },
+			        "comex.fluxo": {
+			          "Target": {
+			            "Entity": "comex.fluxo"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "comex"
+			            },
+			            "Object": {
+			              "Role": "comex.fluxo"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "comex_have_fluxos"
+			        }
+			      ]
+			    },
+			    "comex_has_produto": {
+			      "Binding": {
+			        "ConceptualEntity": "Comex"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "comex": {
+			          "Target": {
+			            "Entity": "comex"
+			          }
+			        },
+			        "produto": {
+			          "Target": {
+			            "Entity": "produto"
+			          },
+			          "Nouns": [
+			            {
+			              "sh 4": {
+			                "State": "Generated"
+			              }
+			            }
+			          ]
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "comex"
+			            },
+			            "Object": {
+			              "Role": "produto"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "comex_have_produtos"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "produto"
+			            },
+			            "Object": {
+			              "Role": "comex"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "produtos_have_comex"
+			        }
+			      ]
+			    },
+			    "comex_has_país": {
+			      "Binding": {
+			        "ConceptualEntity": "Comex"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "comex": {
+			          "Target": {
+			            "Entity": "comex"
+			          }
+			        },
+			        "país": {
+			          "Target": {
+			            "Entity": "país"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "comex"
+			            },
+			            "Object": {
+			              "Role": "país"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "comex_have_país"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "país"
+			            },
+			            "Object": {
+			              "Role": "comex"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "país_have_comex"
+			        }
+			      ]
+			    },
+			    "comex_has_calendário": {
+			      "Binding": {
+			        "ConceptualEntity": "Comex"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "comex": {
+			          "Target": {
+			            "Entity": "comex"
+			          }
+			        },
+			        "calendário": {
+			          "Target": {
+			            "Entity": "calendário"
+			          },
+			          "Nouns": [
+			            {
+			              "data": {
+			                "State": "Generated"
+			              }
+			            }
+			          ]
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "comex"
+			            },
+			            "Object": {
+			              "Role": "calendário"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "comex_have_calendários"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "calendário"
+			            },
+			            "Object": {
+			              "Role": "comex"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "calendários_have_comex"
+			        }
+			      ]
+			    }
+			  },
+			  "Agents": {
+			    "Internal": {
+			      "Version": "1.1.0"
+			    }
+			  }
+			}
+		contentType: json
+

@@ -3,6 +3,7 @@ table Anos
 	lineageTag: cde95ced-bf65-4428-a987-c40af655dff6
 
 	column ANO
+		lineageTag: 7314f5f1-bb1c-4b6d-a421-0a6ba5c9a81c
 		isNameInferred
 		sourceColumn: [ANO]
 
