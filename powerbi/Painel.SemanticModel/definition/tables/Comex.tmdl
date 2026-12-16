@@ -88,22 +88,6 @@ table Comex
 		displayFolder: Textos
 		lineageTag: e0c32ff8-ac8b-4afa-9a7e-2e12140959a7
 
-	/// Período do ano escolhido: o ano inteiro, ou jan–mês quando o ano ainda está incompleto.
-	measure Período =
-			// Ano escolhido no filtro; se o ano ainda não terminou, mostra até o último mês com dado
-			VAR ano = SELECTEDVALUE ( 'Calendário'[ANO] )
-			VAR ultimo = CALCULATE ( MAX ( Comex[DATA] ), REMOVEFILTERS () )
-			RETURN
-			    SWITCH (
-			        TRUE (),
-			        ISBLANK ( ano ), BLANK (),
-			        ano = YEAR ( ultimo ) && MONTH ( ultimo ) < 12,
-			            "jan–" & FORMAT ( ultimo, "mmm", "pt-BR" ) & "/" & ano,
-			        FORMAT ( ano, "0" )
-			    )
-		displayFolder: Textos
-		lineageTag: 8a18eebc-7d3e-4397-927e-c5376c75f892
-
 	/// Parte das toneladas do fluxo e período escolhidos. Ignora a linha do visual (produto, país ou seção), mas respeita os filtros da página.
 	measure '% das toneladas' =
 			DIVIDE (
@@ -230,8 +214,10 @@ table Comex
 		displayFolder: Top 20
 		lineageTag: ee866d8e-5827-43dd-bf67-2e129cf395af
 
+	/// Mesmo valor de Toneladas; usada só como coluna de número nas tabelas, separada da coluna da barra.
 	measure 'Toneladas Label' = SUM ( Comex[KG] ) / 1000
 		formatString: #,0
+		isHidden
 		displayFolder: Valores
 		lineageTag: 3467e62e-f480-44f3-9a80-874c5b9e9450
 
